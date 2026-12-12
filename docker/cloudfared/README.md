@@ -1,4 +1,9 @@
-# Cloudfared DNS proxy docker
+# Cloudfared DNS proxy docker [DEPRECATED]  
+
+----
+## This container is deprecated. Since 2026-2 cloudfared does not
+support the proxy function. Use [../dnscrypt-proxy.toml]
+-----
 
 This is a docker image that runs cloudfared as dns-proxy. This ise useful to tunel DNS trafic through HTTPS using PiHole:
 
