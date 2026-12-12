@@ -1,0 +1,22 @@
+services:
+  dnscrypt-proxy:
+    image: merlos/dnscrypt-proxy:latest
+    pull_policy: always
+    container_name: dnscrypt-proxy
+    restart: unless-stopped
+    # Map port 53. Note: If using non-root user, you may need --cap-add=NET_BIND_SERVICE
+    ports:
+      #- "5353:53/tcp"
+      - "5353:53/udp"
+    volumes:
+      # Mount your config file (read-only)
+      - ./dnscrypt-proxy.toml:/etc/dnscrypt-proxy/dnscrypt-proxy.toml:ro
+      # Persist query logs (optional)
+      - dnscrypt-logs:/var/log/dnscrypt-proxy
+    # If you get "permission denied" on port 53, add this:
+    # cap_add:
+    #   - NET_BIND_SERVICE
+
+volumes:
+  dnscrypt-logs:
+    driver: local
